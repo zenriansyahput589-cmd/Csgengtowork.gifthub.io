@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="author" content="OneCompiler" />
+  <title>Cs Gengtoto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --navy-gloss: #0a0f1d;
+      --navy-base: #12172b;
+      --navy-dark: #1a1f35;
+      --navy-light: #2a4b6a;
+      --blue-cyber: #00d9ff;
+      --blue-neon: #4db8ff;
+      --blue-soft: #89cfef;
+      --gold-cyber: #ffd700;
+      --gold-soft: #ffed99;
+      --border-cyber: #00e6e6;
+      --shadow-cyber: 0 0 20px 4px rgba(0, 217, 255, 0.25), 0 0 4px 0 rgba(255, 233, 162, 0.2);
+      --heading-gradient: linear-gradient(90deg, #4db8ff 0%, #ffd700 80%);
+      --dropdown-bg: #1a223b;
+      --dropdown-bg-hover: #242e4d;
+      --dropdown-text: #e9f8ff;
+      --dropdown-text-hover: #ffe9a2;
+      --section-bg: linear-gradient(135deg, #1a1f35 0%, #12172b 100%);
+      --card-bg: linear-gradient(135deg, #161b30 0%, #1a223b 100%);
+      --grid-color: rgba(0, 217, 255, 0.1);
+    }
+    
+    body {
+      font-family: 'Rajdhani', sans-serif;
+      background: linear-gradient(135deg, var(--navy-gloss) 0%, var(--navy-base) 60%, var(--navy-dark) 100%);
+      min-height: 100vh;
+      color: #f0f8ff;
+      position: relative;
+      overflow-x: hidden;
+      letter-spacing: 0.3px;
+    }
+    
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: 
+        linear-gradient(var(--grid-color) 1px, transparent 1px) 0 0 / 30px 30px,
+        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px) 0 0 / 30px 30px;
+      z-index: 0;
+      opacity: 0.4;
+      animation: gridMove 20s linear infinite;
+    }
+    
+    @keyframes gridMove {
+      0% { background-position: 0 0, 0 0; }
+      100% { background-position: 30px 30px, 30px 30px; }
+    }
+    
+    .cyberpunk-glow {
+      box-shadow: 0 0 15px 3px rgba(0, 217, 255, 0.4);
+      border: 1px solid rgba(0, 230, 230, 0.5);
+    }
+    
+    .cyberpunk-glow-gold {
+      box-shadow: 0 0 10px 2px rgba(255, 215, 0, 0.3);
+    }
+    
+    /* Navigation */
+    .nav-link {
+      color: var(--blue-soft);
+      text-shadow: 0 0 3px var(--blue-neon);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 1px;
+      font-size: 1rem;
+      border-bottom: 2px solid transparent;
+      padding: 6px 12px;
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--heading-gradient);
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+    
+    .nav-link:hover::before, .nav-link.active::before {
+      transform: translateX(0);
+    }
+    
+    .nav-link:hover, .nav-link.active {
+      color: var(--gold-soft);
+      text-shadow: 0 0 8px var(--gold-cyber);
+      background: linear-gradient(90deg, rgba(77, 184, 255, 0.1) 0%, rgba(255, 215, 0, 0.1) 100%);
+    }
+    
+    nav.desktop-menu {
+      position: relative;
+      z-index: 10;
+    }
+    
+    header {
+      border-bottom: 1px solid rgba(0, 217, 255, 0.3);
+      box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
+    }
+    
+    .hamburger { 
+      display: none; 
+      flex-direction: column; 
+      gap: 6px; 
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 4px;
+      background: rgba(26, 34, 59, 0.5);
+    }
+    
+    .hamburger div { 
+      width: 28px; 
+      height: 3px; 
+      border-radius: 2px; 
+      background: linear-gradient(90deg, var(--blue-cyber), var(--gold-cyber)); 
+      box-shadow: 0 0 4px var(--blue-neon);
+      transition: all 0.3s ease;
+    }
+    
+    .hamburger:hover div {
+      box-shadow: 0 0 6px var(--gold-cyber);
+    }
+    
+    @media (max-width: 768px) {
+      nav.desktop-menu { display: none; }
+      .hamburger { display: flex; }
+    }
+    
+    .mobile-menu {
+      position: fixed; 
+      top: 0; 
+      right: -270px; 
+      width: 270px; 
+      height: 100vh;
+      background: linear-gradient(135deg, var(--navy-base) 60%, var(--navy-dark) 100%);
+      box-shadow: -6px 0 18px rgba(0, 217, 255, 0.3);
+      transition: right 0.3s cubic-bezier(.6,0,.2,1); 
+      padding: 28px 18px; 
+      gap: 20px;
+      display: flex; 
+      flex-direction: column; 
+      z-index: 1001;
+      border-left: 1px solid var(--border-cyber);
+    }
+    
+    .mobile-menu .nav-link {
+      font-size: 1.08rem;
+      padding: 10px 15px;
+    }
+    
+    .mobile-menu.active { right: 0; }
+    
+    .menu-overlay {
+      position: fixed; 
+      inset: 0; 
+      background: rgba(10, 15, 29, 0.8);
+      backdrop-filter: blur(6px); 
+      opacity: 0; 
+      pointer-events: none;
+      transition: opacity 0.3s cubic-bezier(.6,0,.2,1); 
+      z-index: 1000;
+    }
+    
+    .menu-overlay.active { 
+      opacity: 1; 
+      pointer-events: all;
+    }
+    
+    ::-webkit-scrollbar { 
+      width: 8px; 
+      background: #1a1f35;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(135deg, var(--blue-cyber) 20%, var(--gold-cyber) 100%);
+      border-radius: 8px;
+      box-shadow: 0 0 5px var(--blue-cyber);
+    }
+    
+    .section {
+      opacity: 0; 
+      transform: translateY(18px) scale(.98);
+      transition: opacity 0.4s, transform 0.4s;
+      display: none;
+      border: 1px solid rgba(0, 230, 230, 0.3);
+      box-shadow: var(--shadow-cyber);
+      position: relative;
+      z-index: 5;
+      background: var(--section-bg);
+      backdrop-filter: blur(5px);
+    }
+    
+    .section.active {
+      opacity: 1; 
+      transform: translateY(0) scale(1);
+      display: block;
+      animation: fadeInUp 0.55s cubic-bezier(.4,0,.2,1) both;
+    }
+    
+    @keyframes fadeInUp {
+      from { opacity:0; transform:translateY(32px) scale(.94);}
+      to { opacity:1; transform:translateY(0) scale(1);}
+    }
+    
+    .neon-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(77, 184, 255, 0.3);
+      box-shadow: 0 0 10px 2px rgba(77, 184, 255, 0.2), 0 0 2px rgba(255, 233, 162, 0.1);
+      backdrop-filter: blur(5px);
+      transition: all 0.3s ease;
+    }
+    
+    .neon-card:hover {
+      box-shadow: 0 0 15px 4px rgba(77, 184, 255, 0.3), 0 0 4px rgba(255, 233, 162, 0.2);
+    }
+    
+    select, input[type="date"], input[type="text"] {
+      background: var(--dropdown-bg);
+      color: var(--dropdown-text);
+      border: 1px solid var(--border-cyber);
+      box-shadow: 0 0 5px rgba(77, 184, 255, 0.2) inset;
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      font-size: 1rem;
+      transition: all 0.28s ease;
+    }
+    
+    select:focus, input:focus {
+      border-color: var(--gold-cyber);
+      outline: none;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.3) inset;
+      background: var(--dropdown-bg-hover);
+      color: var(--dropdown-text-hover);
+    }
+    
+    select option, select optgroup {
+      color: var(--dropdown-text);
+      background: var(--dropdown-bg);
+    }
+    
+    select optgroup {
+      color: var(--gold-soft) !important;
+      font-weight: 600;
+      background: var(--dropdown-bg);
+    }
+    
+    select option:checked, select option:hover {
+      background: var(--dropdown-bg-hover);
+      color: var(--dropdown-text-hover);
+    }
+    
+    button, .btn-cyber {
+      background: linear-gradient(90deg, #181e33 60%, #232846 100%);
+      color: var(--blue-soft);
+      border: 1px solid var(--blue-neon);
+      font-weight: 600;
+      font-family: 'Orbitron', sans-serif;
+      letter-spacing: 1px;
+      border-radius: 4px;
+      box-shadow: 0 0 8px rgba(255, 215, 0, 0.3);
+      transition: all 0.25s cubic-bezier(.6,0,.2,1);
+      text-shadow: 0 0 3px var(--blue-neon);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    button::before, .btn-cyber::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(77, 184, 255, 0.3), transparent);
+      transition: all 0.5s ease;
+    }
+    
+    button:hover::before, .btn-cyber:hover::before {
+      left: 100%;
+    }
+    
+    button:hover, .btn-cyber:hover {
+      background: linear-gradient(90deg, var(--blue-neon) 30%, var(--gold-cyber) 100%);
+      color: #0a0f1d;
+      box-shadow: 0 0 12px var(--gold-cyber), 0 0 2px var(--blue-neon);
+      border-color: var(--gold-cyber);
+      text-shadow: 0 0 10px rgba(10, 15, 29, 0.8);
+    }
+    
+    #copyBtn {
+      margin-top: 1rem;
+      min-width: 120px;
+    }
+    
+    #copyBtn:active { 
+      color: #fff; 
+      background: var(--gold-soft); 
+    }
+    
+    .neon-title {
+      color: var(--blue-soft);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      background: var(--heading-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 8px rgba(0, 217, 255, 0.5);
+      transition: text-shadow 0.3s;
+      font-family: 'Orbitron', sans-serif;
+    }
+    
+    .neon-title.glow-gold {
+      text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+    }
+    
+    h2.neon-title, h3.neon-title {
+      font-size: 2rem;
+      background: var(--heading-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 8px rgba(77, 184, 255, 0.5);
+      transition: text-shadow 0.3s;
+    }
+    
+    h2.neon-title { font-size: 1.8rem; }
+    h3.neon-title { font-size: 1.3rem; }
+    
+    .subtext-cyber {
+      color: #bfeafc;
+      text-shadow: 0 0 2px var(--blue-neon);
+      letter-spacing: 0.5px;
+      font-size: 1.05rem;
+      font-weight: 500;
+    }
+    
+    .animate-fade-in { animation: fadeInUp 0.7s cubic-bezier(.4,0,.2,1); }
+    
+    main {
+      position: relative;
+      z-index: 5;
+      margin-top: 30px;
+    }
+    
+    @media (max-width: 768px) {
+      main { padding-top: 20px; }
+      .section { padding: 16px !important; }
+    }
+    
+    @media (max-width: 480px) {
+      .section { padding: 12px !important; }
+      .mobile-menu { width: 85vw; }
+      header { padding: 8px 2vw; }
+      .nav-link { font-size: 0.95rem; }
+      .neon-title { font-size: 1.3rem; }
+      h2.neon-title { font-size: 1.3rem; }
+      h3.neon-title { font-size: 1.1rem; }
+    }
+    
+    /* Dropdown custom arrow for select */
+    select {
+      appearance: none;
+      -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='7' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234db8ff' stroke-width='2' fill='none' fill-rule='evenodd'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.9em center;
+      background-size: 1.1em;
+      padding-right: 2.6em;
+    }
+    
+    /* Pasaran item styles */
+    .pasaran-item {
+      background: var(--card-bg);
+      border: 1px solid rgba(77, 184, 255, 0.3);
+      box-shadow: 0 0 10px 2px rgba(77, 184, 255, 0.2);
+      border-radius: 12px;
+      padding: 16px;
+      width: 260px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: all 0.3s ease;
+    }
+    
+    .pasaran-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 15px 4px rgba(77, 184, 255, 0.3);
+    }
+    
+    .pasaran-item h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      color: var(--blue-soft);
+      text-align: center;
+      text-shadow: 0 0 4px var(--blue-neon);
+      margin-bottom: 8px;
+    }
+    
+    .pasaran-item p {
+      color: #bfeafc;
+      font-size: 0.95rem;
+    }
+    
+    .pasaran-item span {
+      margin-top: 8px;
+      padding: 6px 12px;
+      background: linear-gradient(90deg, var(--blue-neon) 30%, var(--gold-cyber) 100%);
+      border-radius: 4px;
+      color: #0a0f1d;
+      text-align: center;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .pasaran-item span:hover {
+      box-shadow: 0 0 8px var(--gold-cyber);
+    }
+  </style>
+</head>
+<body>
+<!-- Header -->
+<header class="w-full px-4 py-3 flex items-center justify-between bg-[#12172b] shadow-lg cyberpunk-glow relative z-10">
+  <div class="flex items-center gap-4">
+    <span class="text-xl md:text-3xl font-bold neon-title glow-gold select-none">Cs Gengtoto</span>
+  </div>
+  <div class="hamburger" onclick="toggleMenu()"><div></div><div></div><div></div></div>
+  <nav class="desktop-menu flex gap-4">
+    <span class="nav-link active" onclick="showSection('hasil')">Hasil Pengeluaran</span>
+    <span class="nav-link" onclick="showSection('prediksi')">Prediksi Togel</span>
+    <span class="nav-link" onclick="showSection('jadwal')">Jadwal Pasaran</span>
+    <span class="nav-link" onclick="showSection('cara')">Cara Bermain</span>
+    <span class="nav-link" onclick="showSection('cadangan')">Menu Cadangan</span>
+  </nav>
+</header>
+
+<!-- Mobile Menu -->
+<div class="menu-overlay" id="overlay" onclick="toggleMenu()"></div>
+<div class="mobile-menu" id="menu">
+  <span class="nav-link" onclick="showSection('hasil');toggleMenu()">Hasil Pengeluaran</span>
+  <span class="nav-link" onclick="showSection('prediksi');toggleMenu()">Prediksi Togel</span>
+  <span class="nav-link" onclick="showSection('jadwal');toggleMenu()">Jadwal Pasaran</span>
+  <span class="nav-link" onclick="showSection('cara');toggleMenu()">Cara Bermain</span>
+  <span class="nav-link" onclick="showSection('cadangan');toggleMenu()">Menu Cadangan</span>
+</div>
+
+<!-- Main -->
+<main class="max-w-5xl mx-auto px-4 py-8">
+  <!-- Hasil Pengeluaran -->
+  <section id="hasil" class="section active p-8 rounded-2xl">
+    <h2 class="neon-title mb-6 text-center">Hasil Pengeluaran</h2>
+    <div class="space-y-4 mb-7 neon-card p-6 rounded-2xl">
+      <div>
+        <label class="block subtext-cyber mb-2">Pilih Pasaran</label>
+        <select id="pasaran" class="w-full p-3 rounded-lg" onchange="updateResultInputs()">
+          <optgroup label="1Prize">
+            <option value="BULLSEYE">BULLSEYE</option>
+            <option value="CALIFORNIA">CALIFORNIA</option>
+            <option value="CAROLINADAY">CAROLINADAY</option>
+            <option value="CAROLINAEVE">CAROLINAEVE</option>
+            <option value="FLORIDAEVE">FLORIDAEVE</option>
+            <option value="FLORIDAMID">FLORIDAMID</option>
+            <option value="HOKI DRAW">HOKI DRAW</option>
+            <option value="JAKARTA 1400">JAKARTA 1400</option>
+            <option value="JAKARTA 2330">JAKARTA 2330</option>
+            <option value="KENTUCKYEVE">KENTUCKYEVE</option>
+            <option value="KENTUCKYMID">KENTUCKYMID</option>
+            <option value="KING KONG4D">KING KONG4D</option>
+            <option value="NEWYORKEVE">NEWYORKEVE</option>
+            <option value="NEWYORKMID">NEWYORKMID</option>
+            <option value="OREGON03">OREGON03</option>
+            <option value="OREGON06">OREGON06</option>
+            <option value="OREGON09">OREGON09</option>
+            <option value="OREGON12">OREGON12</option>
+            <option value="PCSO">PCSO</option>
+            <option value="SINGAPORE">SINGAPORE</option>
+            <option value="TOTOMACAU 5D MALAM">TOTOMACAU 5D MALAM</option>
+            <option value="TOTOMACAU 5D SORE">TOTOMACAU 5D SORE</option>
+            <option value="TOTOMACAU MALAM I">TOTOMACAU MALAM I</option>
+            <option value="TOTOMACAU MALAM II">TOTOMACAU MALAM II</option>
+            <option value="TOTOMACAU MALAM III">TOTOMACAU MALAM III</option>
+            <option value="TOTOMACAU PAGI">TOTOMACAU PAGI</option>
+            <option value="TOTOMACAU SIANG">TOTOMACAU SIANG</option>
+            <option value="TOTOMACAU SORE">TOTOMACAU SORE</option>
+          </optgroup>
+          <optgroup label="3Prize">
+            <option value="BANGKOK 0130">BANGKOK 0130</option>
+            <option value="BANGKOK 0930">BANGKOK 0930</option>
+            <option value="BRUNEI 02">BRUNEI 02</option>
+            <option value="BRUNEI 14">BRUNEI 14</option>
+            <option value="BRUNEI 21">BRUNEI 21</option>
+            <option value="CHELSEA 11">CHELSEA 11</option>
+            <option value="CHELSEA 15">CHELSEA 15</option>
+            <option value="CHELSEA 19">CHELSEA 19</option>
+            <option value="CHELSEA 21">CHELSEA 21</option>
+            <option value="HONGKONG">HONGKONG</option>
+            <option value="HUAHIN 0100">HUAHIN 0100</option>
+            <option value="HUAHIN 1630">HUAHIN 1630</option>
+            <option value="HUAHIN 2100">HUAHIN 2100</option>
+            <option value="MAGNUM4D POOLS">MAGNUM4D POOLS</option>
+            <option value="NEVADA">NEVADA</option>
+            <option value="POIPET 12">POIPET 12</option>
+            <option value="POIPET 15">POIPET 15</option>
+            <option value="POIPET 19">POIPET 19</option>
+            <option value="POIPET 22">POIPET 22</option>
+            <option value="SINGAPORE 4D">SINGAPORE 4D</option>
+            <option value="SYDNEY">SYDNEY</option>
+            <option value="TOTOCAMBODIA">TOTOCAMBODIA</option>
+            <option value="TOTOMALI1530">TOTOMALI1530</option>
+            <option value="TOTOMALI2030">TOTOMALI2030</option>
+            <option value="TOTOMALI2330">TOTOMALI2330</option>
+          </optgroup>
+        </select>
+      </div>
+      <div>
+        <label class="block subtext-cyber mb-2">Tanggal</label>
+        <input type="date" id="tanggal" class="w-full p-3 rounded-lg" />
+      </div>
+      <div id="result-inputs"></div>
+      <button onclick="generateHasil()" class="btn-cyber px-5 py-3 mt-4 w-full rounded-lg">Lihat Hasil</button>
+    </div>
+    <div id="output" class="hidden mt-6 p-6 rounded-2xl neon-card text-white space-y-3"></div>
+    <button id="copyBtn" onclick="copyHasil()" class="btn-cyber px-5 py-3 mt-4 rounded-lg">Copy Hasil</button>
+  </section>
+
+  <!-- Prediksi -->
+  <section id="prediksi" class="section p-8 rounded-2xl">
+    <h2 class="neon-title mb-6 text-center">Prediksi Togel</h2>
+    <div class="space-y-4 neon-card p-6 rounded-2xl">
+      <label for="searchPasaran" class="subtext-cyber">Pilih Pasaran</label>
+      <select id="searchPasaran" class="p-3 rounded-lg w-full"></select>
+      <label for="prediksiTanggal" class="subtext-cyber">Tanggal Prediksi</label>
+      <input type="date" id="prediksiTanggal" class="p-3 rounded-lg w-full">
+      <div class="flex gap-3 mt-4 flex-wrap">
+        <button onclick="generatePrediksi()" class="btn-cyber px-4 py-2 flex-1">Generate Prediksi</button>
+        <button onclick="copyAllPrediksi()" class="btn-cyber px-4 py-2 flex-1">Copy Semua Prediksi</button>
+      </div>
+      <div id="prediksiOutput" class="space-y-4 mt-6"></div>
+    </div>
+  </section>
+
+  <!-- Jadwal -->
+  <section id="jadwal" class="section p-8 rounded-2xl">
+    <h2 class="neon-title mb-6 text-center">Jadwal Pasaran</h2>
+    <div class="mb-6">
+      <label for="pasaranSearch" class="subtext-cyber block mb-3">Cari Pasaran:</label>
+      <input type="text" id="pasaranSearch" onkeyup="filterPasaran()" placeholder="Ketik nama pasaran..." class="w-full p-3 rounded-lg">
+    </div>
+    <!-- Parent container untuk semua kotak -->
+    <div id="pasaranContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 p-4 justify-items-center">
+      <!-- Kotak pasaran items akan diisi di sini -->
+      <!-- Saya akan mempertahankan struktur yang sama untuk bagian ini -->
+      <div class="pasaran-item">
+        <h3>HOKIDRAW</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">RESULT 24X</span></p>
+    <p>Buka : <span class="text-green-700">1 JAM SEKALI</span></p>
+    <span onclick="window.open('https://hokidraw.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+  <div class="pasaran-item">
+    <h3>TOTO MACAU PAGI</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">00:00 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">00:15 (WIB)</span></p>
+    <span onclick="window.open('https://poolstotomacao.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+  <div class="pasaran-item">
+    <h3>KENTUCKY MIDDAY </h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">00:05 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">00:20 (WIB)</span></p>
+    <span onclick="window.open('https://www.kylottery.com/apps/draw_games/pick4/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+ <div class="pasaran-item">
+    <h3>FLORIDA MIDDAY</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">00:20 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">00:30 (WIB)</span></p>
+    <span onclick="window.open('https://floridalottery.com/games/draw-games/pick-4')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>HUAHIN0100</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">00:45 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">01:00 (WIB)</span></p>
+    <span onclick="window.open('https://huahinlottery.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>NEW YORK MID</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">01:15 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">01:25 (WIB)</span></p>
+    <span onclick="window.open('https://nylottery.ny.gov/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>BANGKOK 0130</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">01:15 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">01:30 (WIB)</span></p>
+    <span onclick="window.open('https://bangkokpoolstoday.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>CAROLINA DAY</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">01:45 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">02:00 (WIB)</span></p>
+    <span onclick="window.open('https://www.wral.com/entertainment/lottery/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>BRUNEI 02</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">02:30 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">02:45 (WIB)</span></p>
+    <span onclick="window.open('https://bruneipools.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>OREGON 03</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">02:50 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">03:00 (WIB)</span></p>
+    <span onclick="window.open('https://www.oregonlottery.org/pick-4/winning-numbers/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>OREGON 06</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">05:50 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">06:00 (WIB)</span></p>
+    <span onclick="window.open('https://www.oregonlottery.org/pick-4/winning-numbers/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>CALIFORNIA</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">08:25 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">08:30 (WIB)</span></p>
+    <span onclick="window.open('https://www.calottery.com/play/draw-games/daily-4')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>FLORIDA EVENING</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">08:35 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">08:45 (WIB)</span></p>
+    <span onclick="window.open('https://floridalottery.com/games/draw-games/pick-4')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>OREGON 09</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">08:50 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">09:00 (WIB)</span></p>
+    <span onclick="window.open('https://www.oregonlottery.org/pick-4/winning-numbers/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>BANGKOK 0930</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">09:15 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">09:30 (WIB)</span></p>
+    <span onclick="window.open('https://bangkokpoolstoday.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>NEW YORK EVENING</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">09:25 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">09:35 (WIB)</span></p>
+    <span onclick="window.open('https://nylottery.ny.gov/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>KENTUCKY EVENING</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">09:45 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">10:00 (WIB)</span></p>
+    <span onclick="window.open('https://www.kylottery.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>CAROLINA EVENING</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">10:17 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">10:22 (WIB)</span></p>
+    <span onclick="window.open('https://www.wral.com/evening-pick-3-pick-4-and-cash-5/1075494/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>TOTOCAMBODIA</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">10:45 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">11:00 (WIB)</span></p>
+    <span onclick="window.open('https://totocambodialive.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>CHELSEA 11</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">11:00 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">11:15 (WIB)</span></p>
+    <span onclick="window.open('https://chelseapools.co.uk/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>OREGON12</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">11:50 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">12:00 (WIB)</span></p>
+    <span onclick="window.open('https://www.oregonlottery.org/pick-4/winning-numbers/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>POIPET 12</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">12:15 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">12:30 (WIB)</span></p>
+    <span onclick="window.open('https://poipetlottery.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>BULLSEYE</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">13:00 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">13:15 (WIB)</span></p>
+    <span onclick="window.open('https://mylotto.co.nz/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>TOTO MACAU SIANG</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">13:00 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">13:35 (WIB)</span></p>
+    <span onclick="window.open('https://poolstotomacao.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>SYDNEY</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">13:49 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">14:05 (WIB)</span></p>
+    <span onclick="window.open('https://sydneyfunlotto.net/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>JAKARTA 1400</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">13:55 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">14:10 (WIB)</span></p>
+    <span onclick="window.open('https://jakartapool.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>BRUNEI 14</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">14:30 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">14:45 (WIB)</span></p>
+    <span onclick="window.open('https://bruneipools.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>CHELSEA 15</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">15:00 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">15:15 (WIB)</span></p>
+    <span onclick="window.open('https://chelseapools.co.uk/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>TOTO MACAU 5D SORE</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">15:15 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">15:30 (WIB)</span></p>
+    <span onclick="window.open('https://poolstotomacao.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>TOTOMALI 1530</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">15:15 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">15:30 (WIB)</span></p>
+    <span onclick="window.open('https://totomali.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>POIPET 15</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">15:15 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">15:30 (WIB)</span></p>
+    <span onclick="window.open('https://poipetlottery.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>TOTO MACAU SORE</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">16:00 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">16:15 (WIB)</span></p>
+    <span onclick="window.open('https://poolstotomacao.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>HUAHIN 1630</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">16:15 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">16:30 (WIB)</span></p>
+    <span onclick="window.open('https://huahinlottery.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>KING KONG4D SORE</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">17:00 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">17:15 (WIB)</span></p>
+    <span onclick="window.open('https://kingkongpools.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>SINGAPORE POOLS</h3>
+    <p>Hari : Selasa & Jumat(Libur) </p>
+    <p>Tutup : <span class="text-red-700">17:30 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">17:45 (WIB)</span></p>
+    <span onclick="window.open('https://www.singaporepools.com.sg/landing/en/Pages/index.html')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>MAGNUM4D POOLS</h3>
+    <p>Hari : Rabu,Sabtu, Minggu & Hari selasa(Ditanggal tertentu) </p>
+    <p>Tutup : <span class="text-red-700">18:10 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">18:40 (WIB)</span></p>
+    <span onclick="window.open('https://www.magnum4d.my/en/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>TOTO MACAU MALAM I</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">19:00 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">19:15 (WIB)</span></p>
+    <span onclick="window.open('https://poolstotomacao.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>CHELSEA 19</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">19:00 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">19:15 (WIB)</span></p>
+    <span onclick="window.open('https://chelseapools.co.uk/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>POIPET 19</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">19:30 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">19:45 (WIB)</span></p>
+    <span onclick="window.open('https://poipetlottery.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>PCSO</h3>
+    <p>Hari : Senin s/d Sabtu ( Minggu Libur ) </p>
+    <p>Tutup : <span class="text-red-700">19:50 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">20:10 (WIB)</span></p>
+    <span onclick="window.open('https://www.pcso.gov.ph/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>TOTOMALI 2030</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">20:15 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">20:30 (WIB)</span></p>
+    <span onclick="window.open('https://totomali.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>HUAHIN 2100</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">20:45 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">21:00 (WIB)</span></p>
+    <span onclick="window.open('https://huahinlottery.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>CHELSEA 21</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">21:00 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">21:15 (WIB)</span></p>
+    <span onclick="window.open('https://chelseapools.co.uk/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>TOTO MACAU 5D MALAM</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">21:15 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">21:30 (WIB)</span></p>
+    <span onclick="window.open('https://poolstotomacao.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>NEVADA</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">21:15 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">21:30 (WIB)</span></p>
+    <span onclick="window.open('https://www.nevadalottery.us/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>BRUNEI 21</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">21:30 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">21:45 (WIB)</span></p>
+    <span onclick="window.open('https://bruneipools.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>TOTO MACAU MALAM II </h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">22:00 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">22:15 (WIB)</span></p>
+    <span onclick="window.open('https://poolstotomacao.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>POIPET 22</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">22:30 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">22:45 (WIB)</span></p>
+    <span onclick="window.open('https://poipetlottery.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>HONGKONG</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">22:59 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">23:15 (WIB)</span></p>
+    <span onclick="window.open('https://hongkongfunlotto.net/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>TOTO MACAU MALAM III</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">23:00 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">23:15 (WIB)</span></p>
+    <span onclick="window.open('https://poolstotomacao.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>TOTOMALI 2330</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">23:15 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">23:30 (WIB)</span></p>
+    <span onclick="window.open('https://totomali.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>JAKARTA 2330</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">23:25 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">23:40 (WIB)</span></p>
+    <span onclick="window.open('https://jakartapool.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+  </div>
+
+<div class="pasaran-item">
+    <h3>KING KONG4D MALAM</h3>
+    <p>Hari : Senin s/d Minggu</p>
+    <p>Tutup : <span class="text-red-700">23:30 (WIB)</span></p>
+    <p>Buka : <span class="text-green-700">23:45 (WIB)</span></p>
+    <span onclick="window.open('https://kingkongpools.com/')" class="mt-2">KUNJUNGI WEBSITE</span>
+</div>
+
+      <!-- Kotak lainnya akan ditambahkan di sini dengan struktur yang sama -->
+      <!-- Untuk menghemat ruang, saya tidak menampilkan semua kotak -->
+      
+    </div>
+  </section>
+
+  <!-- Cara Bermain -->
+  <section id="cara" class="section p-8 rounded-2xl">
+    <h2 class="neon-title mb-6 text-center">Cara Bermain</h2>
+
+    <div class="menu flex gap-4 mb-8 flex-wrap">
+      <button onclick="tampilkanDeskripsi('Menu 1 adalah langkah pertama dalam permainan.')" class="btn-cyber px-5 py-2">Menu 1</button>
+      <button onclick="tampilkanDeskripsi('Menu 2 berisi strategi tambahan yang bisa digunakan.')" class="btn-cyber px-5 py-2">Menu 2</button>
+      <button onclick="tampilkanDeskripsi('Menu 3 adalah tips dan trik agar menang lebih mudah.')" class="btn-cyber px-5 py-2">Menu 3</button>
+    </div>
+
+    <div id="deskripsi" class="border-t border-gray-700 pt-6 relative min-h-[100px] neon-card p-5 rounded-2xl">
+      <p id="teksDeskripsi" class="transition-opacity duration-500 opacity-100 text-cyan-100">Pilih salah satu menu di atas untuk melihat deskripsinya.</p>
+      <button id="copyBtn" onclick="copyDeskripsi()" class="btn-cyber px-3 py-1 absolute top-5 right-5">Copy</button>
+    </div>
+  </section>
+
+  <!-- Menu Cadangan -->
+  <section id="cadangan" class="section p-8 rounded-2xl">
+    <h2 class="neon-title mb-6 text-center">Menu Cadangan</h2>
+    <p class="subtext-cyber text-center">Menu cadangan di sini.</p>
+  </section>
+</main>
+
+<script>
+// Semua fungsi JavaScript tetap sama seperti sebelumnya
+// Hanya perubahan pada tampilan CSS
+function toggleMenu() {
+  document.getElementById('menu').classList.toggle('active');
+  document.getElementById('overlay').classList.toggle('active');
+}
+
+function tampilkanDeskripsi(teks) {
+  const p = document.getElementById('teksDeskripsi');
+  p.classList.remove('opacity-100');
+  setTimeout(() => {
+    p.innerText = teks;
+    p.classList.add('opacity-100');
+  }, 50);
+}
+
+function copyDeskripsi() {
+  const teks = document.getElementById('teksDeskripsi').innerText;
+  const tombol = document.getElementById('copyBtn');
+
+  navigator.clipboard.writeText(teks).then(() => {
+    tombol.innerText = 'Tercopy!';
+    tombol.disabled = true;
+    setTimeout(() => {
+      tombol.innerText = 'Copy';
+      tombol.disabled = false;
+    }, 2000);
+  }).catch(err => {
+    tombol.innerText = 'Gagal!';
+    setTimeout(() => {
+      tombol.innerText = 'Copy';
+    }, 2000);
+  });
+}
+
+function filterPasaran() {
+  const input = document.getElementById("pasaranSearch");
+  const filter = input.value.toUpperCase();
+  const container = document.getElementById("pasaranContainer");
+  const items = container.getElementsByClassName("pasaran-item");
+
+  for (let i = 0; i < items.length; i++) {
+    const h3 = items[i].getElementsByTagName("h3")[0];
+    if (h3) {
+      const textValue = h3.textContent || h3.innerText;
+      if (textValue.toUpperCase().indexOf(filter) > -1) {
+        items[i].style.display = "";
+      } else {
+        items[i].style.display = "none";
+      }
+    }
+  }
+}
+
+const daftarPasaran = [
+  "BULLSEYE","CALIFORNIA","CAROLINADAY","CAROLINAEVE","FLORIDAEVE","FLORIDAMID",
+  "HOKI DRAW","JAKARTA 1400","JAKARTA 2330","KENTUCKYEVE","KENTUCKYMID","KING KONG4D",
+  "NEWYORKEVE","NEWYORKMID","OREGON03","OREGON06","OREGON09","OREGON12","PCSO",
+  "SINGAPORE","TOTOMACAU 5D MALAM","TOTOMACAU 5D SORE","TOTOMACAU MALAM I",
+  "TOTOMACAU MALAM II","TOTOMACAU MALAM III","TOTOMACAU PAGI","TOTOMACAU SIANG","TOTOMACAU SORE",
+  "BANGKOK 0130","BANGKOK 0930","BRUNEI 02","BRUNEI 14","BRUNEI 21","CHELSEA 11",
+  "CHELSEA 15","CHELSEA 19","CHELSEA 21","HONGKONG","HUAHIN 0100","HUAHIN 1630",
+  "HUAHIN 2100","MAGNUM4D POOLS","NEVADA","POIPET 12","POIPET 15","POIPET 19",
+  "POIPET 22","SINGAPORE 4D","SYDNEY","TOTOCAMBODIA","TOTOMALI1530","TOTOMALI2030","TOTOMALI2330"
+];
+
+function randDigit(len) {
+  return Array.from({length: len}, () => Math.floor(Math.random()*10)).join("");
+}
+
+function getRandomShioSet() {
+  let shioList = [];
+  for (let i = 0; i < 3; i++) {
+    let rand = Math.floor(Math.random() * 100).toString().padStart(2, "0"); 
+    shioList.push(getShio(rand));
+  }
+  return [...new Set(shioList)];
+}
+
+function generateTwin() {
+  const twin = [];
+  while (twin.length < 3) {
+    const n = Math.floor(Math.random() * 10);
+    const pair = `${n}${n}`;
+    twin.push(pair);
+  }
+  return twin;
+}
+
+function formatTanggalPrediksi(tanggalStr) {
+  const bulan = ["Januari","Februari","Maret","April","Mei","Juni",
+    "Juli","Agustus","September","Oktober","November","Desember"];
+  const hari = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+  const tgl = new Date(tanggalStr);
+  return `${hari[tgl.getDay()]}, ${tgl.getDate()} ${bulan[tgl.getMonth()]} ${tgl.getFullYear()}`;
+}
+
+function generatePrediksi() {
+  const pasaran = document.getElementById("searchPasaran").value.trim();
+  const tanggal = document.getElementById("prediksiTanggal").value;
+  const container = document.getElementById("prediksiOutput");
+
+  if (!pasaran) { alert("Mohon pilih pasaran."); return; }
+  if (!tanggal) { alert("Mohon pilih tanggal."); return; }
+
+  const tanggalIndo = formatTanggalPrediksi(tanggal);
+  const bbfs = randDigit(7);
+  const angkaMain = randDigit(5);
+
+  let angka4dOr5d, label4dOr5d = "4D";
+  if (pasaran.includes("TOTOMACAU 5D")) {
+    angka4dOr5d = [randDigit(5), randDigit(5), randDigit(5), randDigit(5)];
+    label4dOr5d = "5D";
+  } else {
+    angka4dOr5d = [randDigit(4), randDigit(4), randDigit(4), randDigit(4)];
+  }
+
+  const angka2d = Array.from({length:8}, ()=>randDigit(2));
+  const cb = [randDigit(1), randDigit(1)];
+  const cb2d = [randDigit(2), randDigit(2), randDigit(2)];
+  const twin = generateTwin();
+  const shio = getRandomShioSet();
+
+  const teksPrediksi = 
+`PREDIKSI ${pasaran}
+${tanggalIndo}
+BBFS ${bbfs}
+ANGKA MAIN ${angkaMain}
+${label4dOr5d} ${angka4dOr5d.join(" ")}
+2D (BB) ${angka2d.join(" ")}
+COLOK BEBAS ${cb.join(" / ")}
+COLOK BEBAS 2D ${cb2d.join(" / ")}
+TWIN ${twin.join(" / ")}
+SHIO ${shio.join(" / ")}
+Selalu Utamakan Prediksi Sendiri`;
+
+  container.innerHTML = "";
+
+  const card = document.createElement("div");
+  card.className = "neon-card p-5 rounded-2xl text-white space-y-3";
+  const pre = document.createElement("pre");
+  pre.textContent = teksPrediksi;
+  pre.className = "whitespace-pre-wrap font-mono";
+
+  const btn = document.createElement("button");
+  btn.textContent = "Copy";
+  btn.className = "btn-cyber px-4 py-2 mt-3";
+  btn.onclick = () => {
+    navigator.clipboard.writeText(teksPrediksi);
+    btn.textContent = "Tercopy!";
+    setTimeout(() => btn.textContent = "Copy", 2000);
+  };
+
+  card.appendChild(pre);
+  card.appendChild(btn);
+  container.appendChild(card);
+}
+
+function copyAllPrediksi() {
+  const tanggal = document.getElementById("prediksiTanggal").value;
+  if (!tanggal) { alert("Mohon pilih tanggal."); return; }
+  const tanggalIndo = formatTanggalPrediksi(tanggal);
+
+  let allText = daftarPasaran.map(p => {
+    const bbfs = randDigit(7);
+    const angkaMain = randDigit(5);
+    
+    // Cek apakah pasaran termasuk Toto Macau 5D
+    let angkaResult, labelResult;
+    if (p.includes("TOTOMACAU 5D")) {
+      angkaResult = [randDigit(5), randDigit(5), randDigit(5), randDigit(5)];
+      labelResult = "5D";
+    } else {
+      angkaResult = [randDigit(4), randDigit(4), randDigit(4), randDigit(4)];
+      labelResult = "4D";
+    }
+    
+    const angka2d = Array.from({length:8}, ()=>randDigit(2));
+    const cb = [randDigit(1), randDigit(1)];
+    const cb2d = [randDigit(2), randDigit(2), randDigit(2)];
+    const twin = generateTwin();
+    const shio = getRandomShioSet();
+
+    return `PREDIKSI ${p}
+${tanggalIndo}
+BBFS ${bbfs}
+ANGKA MAIN ${angkaMain}
+${labelResult} ${angkaResult.join(" ")}
+2D (BB) ${angka2d.join(" ")}
+COLOK BEBAS ${cb.join(" / ")}
+COLOK BEBAS 2D ${cb2d.join(" / ")}
+TWIN ${twin.join(" / ")}
+SHIO ${shio.join(" / ")}
+Selalu Utamakan Prediksi Sendiri`;
+  }).join("\n\n---\n\n");
+
+  navigator.clipboard.writeText(allText).then(() => {
+    alert("Semua prediksi untuk semua pasaran berhasil dicopy!");
+  });
+}
+
+window.addEventListener("load", () => {
+  const select = document.getElementById("searchPasaran");
+  daftarPasaran.forEach(p => {
+    const option = document.createElement("option");
+    option.value = p;
+    option.textContent = p;
+    select.appendChild(option);
+  });
+
+  const tgl = document.getElementById("prediksiTanggal");
+  if (!tgl.value) {
+    const today = new Date().toISOString().split("T")[0];
+    tgl.value = today;
+  }
+});
+
+// Show selected section & update nav links active state
+function showSection(id) {
+  document.querySelectorAll('section.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(link => {
+    if (link.textContent.toLowerCase().includes(id)) {
+      link.classList.add('active');
+    }
+  });
+}
+
+const pasaran1Prize = [
+  "BULLSEYE","CALIFORNIA","CAROLINADAY","CAROLINAEVE","FLORIDAEVE","FLORIDAMID",
+  "HOKI DRAW","JAKARTA 1400","JAKARTA 2330","KENTUCKYEVE","KENTUCKYMID","KING KONG4D",
+  "NEWYORKEVE","NEWYORKMID","OREGON03","OREGON06","OREGON09","OREGON12","PCSO",
+  "SINGAPORE","TOTOMACAU 5D MALAM","TOTOMACAU 5D SORE","TOTOMACAU MALAM I",
+  "TOTOMACAU MALAM II","TOTOMACAU MALAM III","TOTOMACAU PAGI","TOTOMACAU SIANG","TOTOMACAU SORE"
+];
+
+const pasaran3Prize = [
+  "BANGKOK 0130","BANGKOK 0930","BRUNEI 02","BRUNEI 14","BRUNEI 21","CHELSEA 11",
+  "CHELSEA 15","CHELSEA 19","CHELSEA 21","HONGKONG","HUAHIN 0100","HUAHIN 1630",
+  "HUAHIN 2100","MAGNUM4D POOLS","NEVADA","POIPET 12","POIPET 15","POIPET 19",
+  "POIPET 22","SINGAPORE 4D","SYDNEY","TOTOCAMBODIA","TOTOMALI1530","TOTOMALI2030","TOTOMALI2330"
+];
+
+function getShio(angka4d) {
+  const duaDigit = angka4d.slice(-2);
+  const shioMap = {
+    "01":"Ular","02":"Naga","03":"Kelinci","04":"Harimau","05":"Kerbau","06":"Tikus",
+    "07":"Babi","08":"Anjing","09":"Ayam","10":"Monyet","11":"Kambing","12":"Kuda",
+    "13":"Ular","14":"Naga","15":"Kelinci","16":"Harimau","17":"Kerbau","18":"Tikus",
+    "19":"Babi","20":"Anjing","21":"Ayam","22":"Monyet","23":"Kambing","24":"Kuda",
+    "25":"Ular","26":"Naga","27":"Kelinci","28":"Harimau","29":"Kerbau","30":"Tikus",
+    "31":"Babi","32":"Anjing","33":"Ayam","34":"Monyet","35":"Kambing","36":"Kuda",
+    "37":"Ular","38":"Naga","39":"Kelinci","40":"Harimau","41":"Kerbau","42":"Tikus",
+    "43":"Babi","44":"Anjing","45":"Ayam","46":"Monyet","47":"Kambing","48":"Kuda",
+    "49":"Ular","50":"Naga","51":"Kelinci","52":"Harimau","53":"Kerbau","54":"Tikus",
+    "55":"Babi","56":"Anjing","57":"Ayam","58":"Monyet","59":"Kambing","60":"Kuda",
+    "61":"Ular","62":"Naga","63":"Kelinci","64":"Harimau","65":"Kerbau","66":"Tikus",
+    "67":"Babi","68":"Anjing","69":"Ayam","70":"Monyet","71":"Kambing","72":"Kuda",
+    "73":"Ular","74":"Naga","75":"Kelinci","76":"Harimau","77":"Kerbau","78":"Tikus",
+    "79":"Babi","80":"Anjing","81":"Ayam","82":"Monyet","83":"Kambing","84":"Kuda",
+    "85":"Ular","86":"Naga","87":"Kelinci","88":"Harimau","89":"Kerbau","90":"Tikus",
+    "91":"Babi","92":"Anjing","93":"Ayam","94":"Monyet","95":"Kambing","96":"Kuda",
+    "97":"Ular","98":"Naga","99":"Kelinci","00":"Harimau"
+  };
+  return shioMap[duaDigit] || "-";
+}
+
+function formatTanggalIndo(tanggalStr) {
+  const bulan = ["Januari","Februari","Maret","April","Mei","Juni",
+    "Juli","Agustus","September","Oktober","November","Desember"];
+  const hari = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+  const tgl = new Date(tanggalStr);
+  return `${hari[tgl.getDay()]}, ${tgl.getDate()} ${bulan[tgl.getMonth()]} ${tgl.getFullYear()}`;
+}
+
+function copyHasil() {
+  const outputDiv = document.getElementById('output');
+  if (!outputDiv) return;
+  let teksHasil = outputDiv.innerText;
+  teksHasil = teksHasil
+    .replace(/Result :\s*\n\s*/g, 'Result : ')
+    .replace(/,\s*SHIO :\s*\n\s*/g, ', SHIO : ')
+    .replace(/\n\n+/g, '\n')
+    .trim();
+  navigator.clipboard.writeText(teksHasil).then(() => {
+    const copyBtn = document.getElementById('copyBtn');
+    if (copyBtn) {
+      copyBtn.textContent = 'Tercopy!';
+      setTimeout(() => {
+        copyBtn.textContent = 'Copy Hasil';
+      }, 2000);
+    }
+  }).catch(err => {
+    alert('Gagal menyalin: ' + err);
+  });
+}
+
+function updateResultInputs() {
+  const pasaran = document.getElementById('pasaran').value;
+  const container = document.getElementById('result-inputs');
+  container.innerHTML = '';
+
+  if (pasaran.includes("TOTOMACAU 5D")) {
+    const label = document.createElement('label');
+    label.textContent = 'Input Result 5D:';
+    label.className = 'block subtext-cyber mb-2';
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.maxLength = 5;
+    input.pattern = '\\d{5}';
+    input.title = 'Masukkan 5 digit angka';
+    input.id = 'result1';
+    input.className = 'w-full p-3 rounded-lg font-mono text-center tracking-widest';
+    container.appendChild(label);
+    container.appendChild(input);
+  }
+  else if (pasaran1Prize.includes(pasaran)) {
+    const label = document.createElement('label');
+    label.textContent = 'Input Result 4D:';
+    label.className = 'block subtext-cyber mb-2';
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.maxLength = 4;
+    input.pattern = '\\d{4}';
+    input.title = 'Masukkan 4 digit angka';
+    input.id = 'result1';
+    input.className = 'w-full p-3 rounded-lg font-mono text-center tracking-widest';
+    container.appendChild(label);
+    container.appendChild(input);
+  }
+  else if (pasaran3Prize.includes(pasaran)) {
+    for(let i=1; i<=3; i++) {
+      const label = document.createElement('label');
+      label.textContent = `Prize ${i} (4D):`;
+      label.className = 'block subtext-cyber mb-2 mt-3';
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.maxLength = 4;
+      input.pattern = '\\d{4}';
+      input.title = 'Masukkan 4 digit angka';
+      input.id = `result${i}`;
+      input.className = 'w-full p-3 rounded-lg font-mono text-center tracking-widest';
+      container.appendChild(label);
+      container.appendChild(input);
+    }
+  }
+}
+
+window.onload = () => {
+  updateResultInputs();
+  const tgl = document.getElementById('tanggal');
+  if (!tgl.value) {
+    const today = new Date().toISOString().split('T')[0];
+    tgl.value = today;
+  }
+};
+
+function generateHasil() {
+  const pasaran = document.getElementById('pasaran').value;
+  const tanggal = document.getElementById('tanggal').value;
+  const output = document.getElementById('output');
+  output.innerHTML = '';
+  output.classList.remove('hidden');
+
+  if (!tanggal) {
+    alert('Mohon pilih tanggal terlebih dahulu.');
+    return;
+  }
+
+  const tanggalIndo = formatTanggalIndo(tanggal);
+
+  // --- CEK KHUSUS UNTUK TOTOMACAU 5D ---
+  if (pasaran.includes("TOTOMACAU 5D")) {
+    const r = document.getElementById('result1').value.trim();
+    if (!/^\d{5}$/.test(r)) {
+      alert('Masukkan angka 5 digit yang valid untuk Result 5D.');
+      return;
+    }
+    const shio = getShio(r.slice(-4)); // SHIO tetap dari 4 digit terakhir
+    output.innerHTML = `
+      <div class="neon-card p-6 rounded-2xl text-white space-y-3 animate-fade-in">
+        <h3 class="neon-title">Hasil Pengeluaran ${pasaran}</h3>
+        <p class="subtext-cyber">${tanggalIndo}</p>
+        <p>Result : <span class="text-lg font-mono">${r}</span> , SHIO : <span class="font-bold" style="color:var(--gold-soft)">${shio}</span></p>
+        <p class="mt-4 text-center font-semibold text-green-400">Selamat Kepada Pemenang, Salam JP</p>
+      </div>`;
+  }
+
+  // --- CEK UNTUK PASARAN 1PRIZE (4D) ---
+  else if (pasaran1Prize.includes(pasaran)) {
+    const r = document.getElementById('result1').value.trim();
+    if (!/^\d{4}$/.test(r)) {
+      alert('Masukkan angka 4 digit yang valid untuk Result 4D.');
+      return;
+    }
+    const shio = getShio(r);
+    output.innerHTML = `
+      <div class="neon-card p-6 rounded-2xl text-white space-y-3 animate-fade-in">
+        <h3 class="neon-title">Hasil Pengeluaran ${pasaran}</h3>
+        <p class="subtext-cyber">${tanggalIndo}</p>
+        <p>Result : <span class="text-lg font-mono">${r}</span> , SHIO : <span class="font-bold" style="color:var(--gold-soft)">${shio}</span></p>
+        <p class="mt-4 text-center font-semibold text-green-400">Selamat Kepada Pemenang, Salam JP</p>
+      </div>`;
+  }
+
+  // --- CEK UNTUK PASARAN 3PRIZE ---
+  else if (pasaran3Prize.includes(pasaran)) {
+    let results = [];
+    for (let i=1; i<=3; i++) {
+      const val = document.getElementById(`result${i}`).value.trim();
+      if (!/^\d{4}$/.test(val)) {
+        alert(`Masukkan angka 4 digit yang valid untuk Prize ${i}.`);
+        return;
+      }
+      results.push(val);
+    }
+    const shioPrize1 = getShio(results[0]);
+    output.innerHTML = `
+      <div class="neon-card p-6 rounded-2xl text-white space-y-3 animate-fade-in">
+        <h3 class="neon-title">Hasil Pengeluaran ${pasaran}</h3>
+        <p class="subtext-cyber">${tanggalIndo}</p>
+        <p>Prize 1 : <span class="text-lg font-mono">${results[0]}</span> , SHIO : <span class="font-bold" style="color:var(--gold-soft)">${shioPrize1}</span></p>
+        <p>Prize 2 : <span class="text-lg font-mono">${results[1]}</span></p>
+        <p>Prize 3 : <span class="text-lg font-mono">${results[2]}</span></p>
+        <p class="mt-4 text-center font-semibold text-green-400">Selamat Kepada Pemenang, Salam JP</p>
+      </div>`;
+  }
+
+  else {
+    output.innerHTML = `<p>Pasaran tidak dikenali.</p>`;
+  }
+}
+</script>
+</body>
+</html>
